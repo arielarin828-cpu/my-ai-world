@@ -354,6 +354,7 @@ document.getElementById('charImage').addEventListener('change',e=>{
 document.getElementById('saveCharacter').addEventListener('click',()=>{
   const name=document.getElementById('charName').value.trim();
   const story=document.getElementById('charStory').value.trim();
+  const intro=document.getElementById('charIntro').value.trim();
   const notice=document.getElementById('createNotice');
   if(!chosenImage){notice.textContent='Please upload a character picture first.';return;}
   if(!name){notice.textContent='Please enter a character name.';return;}
