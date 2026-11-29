@@ -322,9 +322,7 @@ function drawMessages(){
 
  box.scrollTop=box.scrollHeight;
  localStorage.setItem('myai_histories',JSON.stringify(histories));
- renderChatList();
-}
- renderChatList();
+  renderChatList();
 }
 renderChatList();
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
