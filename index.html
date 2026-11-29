@@ -201,7 +201,18 @@
   <div class="age-box"><h3 id="ageTitle">Adults only (18+)</h3><p>Are you at least 18 years old? Enabling this preference may show mature-rated characters and themes. It does not remove platform safety rules.</p><div class="age-actions"><button id="ageCancel" class="age-no" type="button">Cancel</button><button id="ageConfirm" class="age-yes" type="button">I am 18+</button></div></div>
 </div>
 <section id="chat" class="chat-page">
-  <div class="chat-head"><button class="back" id="back">‹</button><div class="avatar-wrap"><img class="avatar" id="chatAvatar"><span class="online"></span></div><div><div class="chat-title" id="chatName"></div><div class="chat-sub">My AI World character</div></div></div>
+  <div class="chat-head">
+  <button class="back" id="back">‹</button>
+  <div class="avatar-wrap">
+    <img class="avatar" id="chatAvatar">
+    <span class="online"></span>
+  </div>
+  <div style="flex:1;min-width:0">
+    <div class="chat-title" id="chatName"></div>
+    <div class="chat-sub">My AI World character</div>
+  </div>
+  <button id="restartChat" title="Restart chat" style="border:0;background:#292929;color:white;border-radius:22px;padding:10px 13px;font-size:13px;white-space:nowrap">↻ Restart</button>
+  </div>
   <div class="chat-body" id="messages"></div>
   <form class="composer" id="form"><input id="message" placeholder="Message..." autocomplete="off"><button class="send" aria-label="Send">➤</button></form>
 </section>
