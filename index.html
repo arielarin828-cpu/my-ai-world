@@ -219,7 +219,18 @@ try{
   histories=JSON.parse(localStorage.getItem('myai_histories')||'{}');
 }catch(e){histories={};}
 const grid=document.getElementById('grid'),grid2=document.getElementById('grid2');
-function customCharacters(){try{return JSON.parse(localStorage.getItem('myai_characters')||'[]').map(c=>({...c,desc:c.story,hello:`*${c.name} turns toward you.* Hello. What would you like to talk about?`}));}catch(e){return []}}
+function customCharacters(){
+  try{
+    return JSON.parse(localStorage.getItem('myai_characters')||'[]').map(c=>({
+      ...c,
+      desc:c.story,
+      img:c.image,
+      hello:c.intro || `*${c.name} turns toward you.* Hello. What would you like to talk about?`
+    }));
+  }catch(e){
+    return [];
+  }
+  }
 function allCharacters(){return [...chars,...customCharacters()]}
 function card(c){return `<button class="character" data-name="${c.name.replace(/"/g,'&quot;')}"><img src="${c.img}" alt=""><span class="bubble">▢</span><span class="name">${c.name}</span></button>`}
 function render(target,list){target.innerHTML=list.map(card).join('');target.querySelectorAll('.character').forEach(b=>b.addEventListener('click',()=>openChat(allCharacters().find(c=>c.name===b.dataset.name))))}
