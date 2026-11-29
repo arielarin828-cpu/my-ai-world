@@ -327,6 +327,16 @@ function drawMessages(){
 renderChatList();
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 document.getElementById('back').onclick=()=>document.getElementById('chat').classList.remove('active');
+  document.getElementById('back').onclick=()=>document.getElementById('chat').classList.remove('active');
+
+document.getElementById('restartChat').onclick=()=>{
+ if(!current)return;
+ if(!confirm('Restart this conversation? All messages in this chat will be cleared.'))return;
+ histories[current.name]=[{who:'bot',text:current.hello}];
+ drawMessages();
+};
+
+document.getElementById('messages').addEventListener('click',async e=>{
   document.getElementById('messages').addEventListener('click',async e=>{
  const btn=e.target.closest('.msg-action');
  if(!btn||!current)return;
