@@ -308,9 +308,22 @@ function renderChatList(){
 
 function drawMessages(){
  let box=document.getElementById('messages');
- box.innerHTML='<div class="welcome">You are now chatting with '+escapeHtml(current.name)+'</div>'+histories[current.name].map(m=>`<div class="msg ${m.who}">${escapeHtml(m.text)}</div>`).join('');
+ let chatHistory=histories[current.name];
+
+ box.innerHTML='<div class="welcome">You are now chatting with '+escapeHtml(current.name)+'</div>'+chatHistory.map((m,i)=>{
+  let actions='';
+  if(m.who==='user'){
+   actions=`<div class="msg-actions"><button class="msg-action" data-action="edit" data-index="${i}">✎ Edit</button></div>`;
+  }else if(m.who==='bot' && chatHistory.slice(0,i).some(x=>x.who==='user')){
+   actions=`<div class="msg-actions"><button class="msg-action" data-action="regenerate" data-index="${i}">↻ Regenerate</button></div>`;
+  }
+  return `<div class="msg ${m.who}">${escapeHtml(m.text)}${actions}</div>`;
+ }).join('');
+
  box.scrollTop=box.scrollHeight;
  localStorage.setItem('myai_histories',JSON.stringify(histories));
+ renderChatList();
+}
  renderChatList();
 }
 renderChatList();
