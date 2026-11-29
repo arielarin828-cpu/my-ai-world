@@ -327,6 +327,78 @@ function drawMessages(){
 renderChatList();
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 document.getElementById('back').onclick=()=>document.getElementById('chat').classList.remove('active');
+  document.getElementById('messages').addEventListener('click',async e=>{
+ const btn=e.target.closest('.msg-action');
+ if(!btn||!current)return;
+
+ const action=btn.dataset.action;
+ const index=Number(btn.dataset.index);
+ const chatName=current.name;
+ const character={...current};
+ const oldHistory=[...histories[chatName]];
+
+ if(action==='edit'){
+  const edited=prompt('Edit your message:',oldHistory[index].text);
+  if(edited===null||!edited.trim())return;
+  histories[chatName]=oldHistory.slice(0,index);
+  histories[chatName].push({who:'user',text:edited.trim()});
+ }else if(action==='regenerate'){
+  histories[chatName]=oldHistory.slice(0,index);
+ }else return;
+
+ drawMessages();
+
+ const box=document.getElementById('messages');
+ const typing=document.createElement('div');
+ typing.className='typing';
+ typing.textContent=character.name+' is typing…';
+ box.appendChild(typing);
+ box.scrollTop=box.scrollHeight;
+
+ const sendButton=document.querySelector('.send');
+ sendButton.disabled=true;
+
+ try{
+  const response=await fetch('/api/chat',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({
+    character:{
+     name:character.name,
+     story:character.story||character.desc||''
+    },
+    history:histories[chatName].slice(-16).map(m=>({
+     role:m.who==='bot'?'assistant':'user',
+     content:m.text
+    }))
+   })
+  });
+
+  const raw=await response.text();
+  let data;
+
+  try{
+   data=JSON.parse(raw);
+  }catch{
+   throw new Error('Server HTTP '+response.status);
+  }
+
+  if(!response.ok)throw new Error(data.error||'Server error');
+  if(!data.reply)throw new Error('Empty reply');
+
+  histories[chatName].push({who:'bot',text:data.reply});
+
+ }catch(err){
+  histories[chatName].push({
+   who:'bot',
+   text:'Connection error: '+(err.message||'Please try again.')
+  });
+ }finally{
+  typing.remove();
+  sendButton.disabled=false;
+  drawMessages();
+ }
+});
 document.getElementById('form').addEventListener('submit',async e=>{
  e.preventDefault();
  let input=document.getElementById('message'),v=input.value.trim();if(!v||!current)return;
