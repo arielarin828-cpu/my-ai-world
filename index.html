@@ -378,7 +378,9 @@ document.getElementById('saveCharacter').addEventListener('click',()=>{
   saved.unshift(character);
   try{localStorage.setItem('myai_characters',JSON.stringify(saved));}catch(e){notice.textContent='The image may be too large for browser storage. Try a smaller picture.';return;}
   notice.textContent=chosenPrivacy==='private'?'Your private character has been created on this device.':'Your character has been added to this demo on this device.';render(grid,allCharacters());render(grid2,allCharacters());
-  document.getElementById('charName').value='';document.getElementById('charStory').value='';
+  document.getElementById('charName').value='';
+document.getElementById('charStory').value='';
+document.getElementById('charIntro').value='';
   document.getElementById('preview').style.display='none';document.getElementById('uploadHint').style.display='block';
   document.getElementById('charImage').value='';chosenImage='';
 });
